@@ -830,3 +830,56 @@ body,#game-container{height:100dvh}
 #start-btn.pulse{animation:none}
 #start-screen h1{color:#fff4d6;text-shadow:0 3px 0 #ba633b,0 7px 0 #582f1b;letter-spacing:-.035em}
 @media(max-width:520px){#start-screen h1{font-size:clamp(31px,8.75vw,44px);line-height:1.23}#start-screen .title-logo p{font-size:14px;line-height:1.6}}
+
+/* Full-width classroom */
+#game-container{width:100%;max-width:none;overflow:hidden}
+#start-screen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:stretch;justify-items:stretch;background:#154337;padding:0;overflow-y:auto}
+#start-screen .title-logo,#start-screen .trail-start{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;margin:0;padding:clamp(20px,3vw,74px)}
+#start-screen .title-logo{background:radial-gradient(ellipse at top,#42785c 0,#265744 62%,#204a3c);text-align:center}
+#start-screen .bear-trail{width:97%;max-height:42dvh;display:block;margin:0 0 2vh}
+#start-screen .title-logo h1{font-size:clamp(34px,4vw,88px);line-height:1.17;letter-spacing:-.035em;margin:0 0 16px}
+#start-screen .title-logo p{margin:0;color:#fff1ce;font-size:clamp(16px,1.33vw,28px)}
+#start-screen .trail-start{background:radial-gradient(#e8cb8916 1.2px,transparent 1.2px) 0 0/20px 20px,#153c34}
+#start-screen .difficulty-select{width:100%;margin:0}
+#start-screen .difficulty-label{font-size:clamp(22px,2vw,42px);margin-bottom:22px}
+#start-screen .difficulty-buttons{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.1vw,22px)}
+#start-screen .difficulty-btn{width:auto;min-width:0;max-width:none;padding:clamp(16px,2.4vw,48px) 7px;min-height:0;gap:8px;border-radius:18px;transform:none;box-shadow:0 6px 0 #c9b897}
+#start-screen .difficulty-btn.selected{background:#ffcd69;box-shadow:0 6px 0 #b6772e;border-color:#ffda91}
+#start-screen .diff-emoji{font-size:clamp(32px,3.3vw,75px);line-height:1.3}
+#start-screen .diff-name{font-size:clamp(18px,1.6vw,33px);color:#3d2d13}
+#start-screen .diff-desc{font-size:clamp(13px,1vw,21px);color:#634629}
+#start-screen #start-btn{width:100%;margin:clamp(24px,4vh,58px) 0 0;max-width:none;border-radius:20px;padding:clamp(14px,1.3vw,26px);font-size:clamp(22px,2vw,45px);line-height:1.25}
+#start-screen .keyboard-hint{font-size:clamp(15px,1.2vw,24px);color:#fcf9dc}
+#start-screen .classroom-footer{grid-column:1/-1;flex-direction:row;gap:6px 16px;padding:10px;background:#0d302b}
+#guide-screen .guide-card,#quiz-screen .quiz-card,#feedback-screen .feedback-card{max-width:none;width:calc(100% - 24px)}
+@media(max-width:760px){
+#start-screen{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+#start-screen .title-logo,#start-screen .trail-start{padding:13px 12px;flex:auto}
+#start-screen .bear-trail{max-height:24dvh;margin-bottom:9px}
+#start-screen .title-logo h1{font-size:clamp(26px,7.8vw,40px);margin-bottom:8px}
+#start-screen .title-logo p{font-size:14px}
+#start-screen .difficulty-label{font-size:18px;margin-bottom:10px}
+#start-screen .difficulty-btn{padding:10px 3px;gap:2px}
+#start-screen .diff-emoji{font-size:24px}
+#start-screen .diff-name{font-size:16px}#start-screen .diff-desc{font-size:12px;letter-spacing:-.035em}
+#start-screen #start-btn{margin-top:17px;padding:12px;font-size:20px}
+#start-screen .classroom-footer{padding:7px}
+}
+
+#start-screen .keyboard-hint kbd{color:#303b34}
+#report-screen .report-paper{width:calc(100% - 24px);max-width:none}
+#guide-screen .guide-card{max-height:calc(100dvh - 20px);padding:clamp(12px,1.7vw,34px);background:#f6f0df}
+#guide-screen .guide-item{background:#fffdf7}
+#guide-screen .guide-agreement{margin-block:4px 10px}
+#guide-screen .guide-item p{line-height:1.5}
+@media(min-width:880px){
+#guide-screen .guide-list-scroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:auto;padding:3px}
+#guide-screen .guide-item p{font-size:clamp(15px,1.12vw,23px)}
+#guide-screen .guide-item h3{font-size:clamp(18px,1.4vw,27px);line-height:1.4}
+#guide-screen .guide-item{padding:clamp(13px,1.1vw,24px)}
+#quiz-screen .options-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#quiz-screen #quiz-question,#feedback-screen h2{font-size:clamp(21px,2vw,38px)}
+#quiz-screen .options-container button,#feedback-screen #feedback-explanation{font-size:clamp(18px,1.45vw,32px);line-height:1.6;min-height:fit-content}
+#quiz-screen .options-container button{min-height:125px}
+}
+@media(max-height:580px){#quiz-screen .quiz-card,#feedback-screen .feedback-card,#report-screen .report-paper{max-height:97dvh;overflow-y:auto}}
