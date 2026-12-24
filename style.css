@@ -805,3 +805,28 @@ button:active { transform: scale(0.95); }
 }
 
 
+
+
+.classroom-footer{width:100%;padding:12px 10px;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:6px 18px;color:#46576d;background:#fffffff2;text-align:center;font:normal 12px/1.55 'Noto Sans KR',sans-serif;z-index:4}
+.classroom-footer nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.classroom-footer nav a{font-weight:600;color:#254c5e;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #e98a2a;outline-offset:3px}
+h1,h2,h3,button,p,label{word-break:keep-all;overflow-wrap:anywhere}
+input,textarea,button,select{max-width:100%}button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.chapter-art{display:block;width:min(240px,60%);height:auto;margin:0 auto 18px}
+
+body,#game-container{height:100dvh}
+#start-screen{background:radial-gradient(ellipse at 50% -10%,#fff3c166,transparent 62%),linear-gradient(160deg,#254b39af,#163d38d4);padding:10px;overflow:auto;justify-content:safe center}
+#start-screen .classroom-footer{color:#fff5dd;background:transparent;padding:10px 0 0;text-shadow:0 1px 3px #193f35;flex-direction:column}
+#start-screen .classroom-footer a{color:#fff7e7}
+#start-screen .title-logo h1{font-size:clamp(36px,7dvh,68px);line-height:1.13;letter-spacing:-.035em}
+#start-screen .difficulty-btn{border-radius:21px;outline-offset:-6px;outline:2px dashed #fff4cc95}
+#start-screen .difficulty-btn.selected{background:#ffcb63;color:#4c350d;box-shadow:0 5px 0 #94612b}
+#start-screen #start-btn{background:#ffcb63;color:#573c18;outline:2px dashed #ffefc2;outline-offset:-6px;box-shadow:0 6px 0 #955e29}
+@media(max-height:720px),(max-width:520px){#start-screen .title-logo{margin:0 0 14px}#start-screen .difficulty-selection{margin-block:8px}#start-screen .difficulty-btn{padding:10px 7px;min-width:0}#start-screen #start-btn{margin:8px 0;padding:12px 24px;font-size:21px}#start-screen .keyboard-hint{margin-top:8px!important;font-size:13px}#start-screen .classroom-footer{font-size:11px;gap:4px}#start-screen .classroom-footer nav{gap:8px}}
+
+#start-screen .title-logo p,#start-screen .difficulty-label{color:#f8efcb;text-shadow:0 1px 2px #123a27}
+#start-btn.pulse{animation:none}
+#start-screen h1{color:#fff4d6;text-shadow:0 3px 0 #ba633b,0 7px 0 #582f1b;letter-spacing:-.035em}
+@media(max-width:520px){#start-screen h1{font-size:clamp(31px,8.75vw,44px);line-height:1.23}#start-screen .title-logo p{font-size:14px;line-height:1.6}}

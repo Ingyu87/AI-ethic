@@ -3,7 +3,7 @@ import GameCanvas from './game_engine/GameCanvas.js';
 import { questions as questionsEasy } from './data/questions_easy.js';
 import { questions as questionsNormal } from './data/questions_normal.js';
 import { questions as questionsHard } from './data/questions_hard.js';
-import { generateReportHTML } from './report.js';
+import { generateReportHTML, themes as themeInfo } from './report.js';
 
 const state = new GameState();
 const canvasEl = document.getElementById('game-canvas');
@@ -156,13 +156,13 @@ function handleGlobalKeyboard(e) {
             navigateOption(1);
         } else if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            selectCurrentOption();
+            selectCurrentOption();return;
         } else if (e.key >= '1' && e.key <= '9') {
             const idx = parseInt(e.key) - 1;
             if (idx < currentQuestionOptions.length) {
                 selectedOptionIndex = idx;
                 updateOptionHighlight();
-                selectCurrentOption();
+                selectCurrentOption();return;
             }
         }
     }
@@ -171,7 +171,7 @@ function handleGlobalKeyboard(e) {
     if (!ui.screens.feedback.classList.contains('hidden')) {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            resumeGame();
+            resumeGame();return;
         }
     }
     
@@ -252,16 +252,6 @@ function startGame() {
     // HUD Loop
     setInterval(updateHUD, 200);
 }
-
-// Theme info for HUD
-const themeInfo = [
-    { name: '디지털', emoji: '💻' },
-    { name: '개인정보', emoji: '🔒' },
-    { name: '공정성', emoji: '⚖️' },
-    { name: '팩트체크', emoji: '🔍' },
-    { name: '딥페이크', emoji: '🎭' },
-    { name: '미래', emoji: '🚀' }
-];
 
 function updateHUD() {
     if (state.phase === 'END') return;
@@ -383,6 +373,7 @@ function endGame(isGameOver = false) {
 function downloadReport() {
     const html = generateReportHTML(state);
     const win = window.open('', '_blank');
+    if(!win){alert('새 창을 허용한 뒤 결과를 다시 열어 주세요.');return;}
     win.document.write(html);
     win.document.close();
 }

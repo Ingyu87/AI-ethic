@@ -1,3 +1,12 @@
+export const themes = [
+        { name: "생성형 AI 기초", emoji: "💻", levels: [0, 1, 2, 3, 4] },
+        { name: "저작권", emoji: "🔒", levels: [5, 6, 7, 8, 9] },
+        { name: "책임성", emoji: "⚖️", levels: [10, 11, 12, 13, 14] },
+        { name: "허위조작정보", emoji: "🔍", levels: [15, 16, 17, 18, 19] },
+        { name: "개인정보와 인격권", emoji: "🎭", levels: [20, 21, 22, 23, 24] },
+        { name: "오남용", emoji: "🚀", levels: [25, 26, 27, 28, 29] }
+    ];
+
 export function generateReportHTML(state) {
     const rank = state.getRank();
     const date = new Date().toLocaleDateString('ko-KR');
@@ -13,14 +22,7 @@ export function generateReportHTML(state) {
     const difficultyInfo = difficultyLabels[difficulty] || difficultyLabels.normal;
 
     // 테마 정보 (6테마 x 5문항)
-    const themes = [
-        { name: "디지털 예절 & 저작권", emoji: "💻", levels: [0, 1, 2, 3, 4] },
-        { name: "개인정보 보호", emoji: "🔒", levels: [5, 6, 7, 8, 9] },
-        { name: "편향성 & 공정성", emoji: "⚖️", levels: [10, 11, 12, 13, 14] },
-        { name: "허위정보 & 팩트체크", emoji: "🔍", levels: [15, 16, 17, 18, 19] },
-        { name: "딥페이크 & 초상권", emoji: "🎭", levels: [20, 21, 22, 23, 24] },
-        { name: "AI 안전 & 미래", emoji: "🚀", levels: [25, 26, 27, 28, 29] }
-    ];
+
 
     // 테마별 분석
     const themeAnalysis = themes.map((theme, idx) => {
@@ -34,7 +36,7 @@ export function generateReportHTML(state) {
             correct,
             total,
             percent,
-            status: percent >= 80 ? '우수' : percent >= 60 ? '보통' : percent > 0 ? '보완 필요' : '미응시'
+            status: percent >= 80 ? '우수' : percent >= 60 ? '보통' : total > 0 ? '보완 필요' : '미응시'
         };
     });
 
@@ -116,19 +118,19 @@ export function generateReportHTML(state) {
         
         // 테마별 핵심 개념 요약
         const themeConcepts = {
-            "디지털 예절 & 저작권": "생성형 AI의 기본 개념, 챗GPT 등 다양한 AI 도구의 활용, AI의 긍정적 측면과 부정적 문제의 균형",
-            "개인정보 보호": "AI 서비스에 개인정보 입력 금지, 데이터 제어 설정 활용, 자기결정권의 중요성",
-            "편향성 & 공정성": "AI의 데이터 편향 문제, 알고리즘 차별, 포용성의 중요성, 비판적 사고",
-            "허위정보 & 팩트체크": "딥페이크의 위험성, 할루시네이션 현상, 팩트체크의 중요성, 보이스피싱 대응",
-            "딥페이크 & 초상권": "초상권 침해, 음성권 보호, 딥페이크 성착취물 신고, 워터마크의 중요성",
-            "AI 안전 & 미래": "AI 안전 가이드라인, 법적 책임, 환경 문제, 인간 고유 가치의 중요성"
+            "생성형 AI 기초": "생성형 AI의 기본 개념, 챗GPT 등 다양한 AI 도구의 활용, AI의 긍정적 측면과 부정적 문제의 균형",
+            "저작권": "다른 사람이 만든 글과 그림 사용하기 전 허락받기, 출처 밝히기, AI 사용 여부 표시하기",
+            "책임성": "AI가 제시한 답을 직접 확인하고, 사람에게 해를 끼치지 않도록 판단하기",
+            "허위조작정보": "딥페이크의 위험성, 할루시네이션 현상, 팩트체크의 중요성, 보이스피싱 대응",
+            "개인정보와 인격권": "초상권 침해, 음성권 보호, 딥페이크 성착취물 신고, 워터마크의 중요성",
+            "오남용": "AI 안전 가이드라인, 법적 책임, 환경 문제, 인간 고유 가치의 중요성"
         };
         
         if (theme.percent >= 80) {
             feedback = `<div class="theme-feedback excellent">
                 <h4>🎉 훌륭한 성과입니다!</h4>
                 <p><strong>${theme.name}</strong> 영역에서 <strong>${theme.percent}%</strong>의 정답률을 달성하셨어요. 이 영역의 핵심 개념을 잘 이해하고 계십니다.</p>
-                <p><strong>✅ 강점:</strong> ${correctQuestions.length}개 문제를 모두 정확히 풀었어요. ${themeConcepts[theme.name] || '이 영역의 주요 개념을 잘 파악하고 있습니다.'}</p>
+                <p><strong>✅ 강점:</strong> ${correctQuestions.length}개 문제를 정확히 풀었어요. ${themeConcepts[theme.name] || '이 영역의 주요 개념을 잘 파악하고 있습니다.'}</p>
             </div>`;
             
             detailedAnalysis = `
