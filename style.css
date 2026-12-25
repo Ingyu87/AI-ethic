@@ -883,3 +883,25 @@ body,#game-container{height:100dvh}
 #quiz-screen .options-container button{min-height:125px}
 }
 @media(max-height:580px){#quiz-screen .quiz-card,#feedback-screen .feedback-card,#report-screen .report-paper{max-height:97dvh;overflow-y:auto}}
+
+/* Cover art */
+.felt-adventure{position:relative;display:block;overflow:hidden;container-type:size;pointer-events:none}
+.felt-adventure::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;width:max(100cqw,150cqh);aspect-ratio:3/2;background:url("/art/diorama.webp") 0.4% 0.4%/202% 202% no-repeat}
+
+#start-screen .title-logo{isolation:isolate;position:relative;justify-content:flex-end;overflow:hidden;background:#1b3d31;padding:0 12px clamp(18px,4dvh,54px)}
+#start-screen .felt-adventure{position:absolute;inset:0 0 23%;z-index:-2}
+#start-screen .title-logo::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(0deg,#183a2d 21%,#1b3d31 23.5%,#1c392ada 27%,transparent 49%)}
+#start-screen .title-logo h1{font-weight:900;letter-spacing:-.05em;color:#fff4cf;text-shadow:0 4px 0 #974721,0 6px 0 #582c16,0 10px 18px #0c1c15cc;line-height:1.23}
+#start-screen .title-logo p{color:#fff5d8}
+#start-screen .trail-start{background:repeating-linear-gradient(58deg,transparent 0 2px,#ffffe405 3px 4px),repeating-linear-gradient(-64deg,transparent 0 2px,#2110050a 3px 4px),radial-gradient(ellipse at 76% 40%,#376450 0%,#113528 75%);outline:2px dashed #ffe5a040;outline-offset:-12px}
+#start-screen .difficulty-btn{background:#fff7df;color:#402f24;border:3px solid #fbf3d7;outline:2px dashed #bf957358;outline-offset:-8px}
+#start-screen .difficulty-btn.selected{background:#ffd276;color:#503516;outline-color:#a9602b93}
+#start-screen #start-btn{background:linear-gradient(175deg,#ffdd86,#ffb447);color:#4e3212}
+#start-screen .trail-start button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:760px){
+#start-screen .title-logo{min-height:clamp(264px,44dvh,520px);padding:0 12px 14px}
+#start-screen .title-logo h1{font-size:clamp(24px,7.8vw,39px)}
+#start-screen .trail-start{padding:15px}
+#start-screen .trail-start{outline-offset:-6px}
+}
+@media(min-width:761px) and (max-aspect-ratio:6/5){#start-screen{grid-template-columns:1fr;grid-template-rows:minmax(45dvh,1fr) auto auto}#start-screen .title-logo{padding-bottom:18px}#start-screen .difficulty-btn{padding-block:16px}#start-screen #start-btn{margin-top:22px}}
